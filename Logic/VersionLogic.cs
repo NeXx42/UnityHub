@@ -42,7 +42,10 @@ public abstract class VersionLogic : IVersionLogic
         {
             const string url = $"https://api.github.com/repos/NeXx42/unityhub/releases/latest";
 
-            using (HttpClient client = new HttpClient())
+            using (HttpClient client = new HttpClient()
+            {
+                Timeout = new TimeSpan(0, 0, 5)
+            })
             {
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
                 client.DefaultRequestHeaders.UserAgent.ParseAdd($"{GlobalConfig.APPLICATION_NAME}/updateChecker");
